@@ -11,7 +11,7 @@ def get_block(grid, r, c):
     (r, c) = (r // 3 * 3, c // 3 * 3)
     return [grid[r+i][c+j] for i in range(3) for j in range(3)]
     
-def is_valid(grid, num, r, c):
+def conflicts_with_others(grid, num, r, c):
     """checks whether a filled cell is allowed
     
     includes the current cell when checking the row, column, and block
@@ -41,6 +41,13 @@ def is_allowed(grid, num, r, c):
     return True
 
 
+def first_zero(grid):
+    """returns the index coordinates of the first zero, reads left to right up to down"""
+    for i in range(9):
+        for j in range(9):
+            if grid[i][j] == 0:
+                return(i, j)
+
 grid2 = [
     [1, 2, 3, 4, 5, 6, 7, 8, 9],
     [4, 5, 6, 7, 8, 9, 1, 2, 3],
@@ -67,3 +74,7 @@ grid3 = [
     [0, 0, 0, 4, 1, 9, 0, 0, 5],
     [0, 0, 0, 0, 8, 0, 0, 7, 9]
 ]
+
+
+
+
